@@ -48,7 +48,7 @@ $ ssl-cert-check -c /etc/ca/cacert.pem
 Host                                            Status       Expires      Days Left
 ----------------------------------------------- ------------ ------------ ----------
 FILE:/etc/ca/cacert.pem                         Valid        Jan 2 2008   807   
-``
+```
 
 ssl-cert-check will print the file or hostname in the first column, a value to indicate if the certifciate is valid in the second column, the date the certificate will expire in the third column, and the number of days remaining until the certificate expires in the fourth column.
 

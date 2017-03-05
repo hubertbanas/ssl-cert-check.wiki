@@ -15,10 +15,13 @@ I support numerous websites as part of my job, and am always looking for ways to
 
 ssl-cert-check is provided free of charge, and can be downloaded from the prefetch.net web servers:
 
+```
 $ wget https://raw.githubusercontent.com/Matty9191/ssl-cert-check/master/ssl-cert-check
+```
 
 ssl-cert-check comes with several options, which can be viewed with the the "-h" (help) option:
 
+```
 $ ssl-cert-check -h
 Usage: ssl-cert-check [ -e email ] [ -x expir_days ] [ -q ] [ -a ] [ -h ] [-i]
        {[ -s common_name ] && [ -p port]} || {-f cert_file} || {-c certificate file}
@@ -34,29 +37,37 @@ Usage: ssl-cert-check [ -e email ] [ -x expir_days ] [ -q ] [ -a ] [ -h ] [-i]
   -s commmon name  : Server to connect to (interactive mode)
   -q               : Don't print anything on the console
   -x days          : Certificate expiration interval (eg. if cert_date < days)
+```
 
 **Running ssl-cert-check Against a Certificate File**
 
 If you manage numerous certificates on a web server, you can use ssl-cert-check to print the expiration date for each certificate. To view the date when a certificate stored in the file cacert.pem will expire, ssl-cert-check can be executed with the "-c" (certificate file to process) option and the certificate to process:
 
+```
 $ ssl-cert-check -c /etc/ca/cacert.pem
 Host                                            Status       Expires      Days Left
 ----------------------------------------------- ------------ ------------ ----------
 FILE:/etc/ca/cacert.pem                         Valid        Jan 2 2008   807   
+``
+
 ssl-cert-check will print the file or hostname in the first column, a value to indicate if the certifciate is valid in the second column, the date the certificate will expire in the third column, and the number of days remaining until the certificate expires in the fourth column.
 
 **Running ssl-cert-check Against A Network Accessible Server**
 
 If you do not have local access to the certificate files, you can use ssl-cert-check's network connectivity option to extract the certificate expiration date from a live server. To check when the certificate used by the prefetch.net web server will expire, the server name or IP address and a port number can be passed to ssl-cert-check's "-s" (server name) and "-p" (tcp port) options:
 
+```
 $ ssl-cert-check -s mail.prefetch.net -p 443
 Host                                            Status       Expires      Days Left
 ----------------------------------------------- ------------ ------------ ----------
 prefetch.net:443                                Valid        Jun 20 2006  246
-Running ssl-cert-check Against A List Of Servers
+```
+
+**Running ssl-cert-check Against A List Of Servers**
 
 If you manage dozens of SSL-enabled servers, you can place the server names and port numbers in a file, and run ssl-cert-check against that file:
 
+```
 $ cat ssldomains
 www.prefetch.com 443 
 mail.prefetch.net 443
@@ -72,8 +83,11 @@ mail.prefetch.net:993                           Valid        Jun 20 2006  246
 gmail.google.com:443                            Valid        Jun 7 2006   233
 www.sun.com:443                                 Valid        May 11 2009  1302
 www.spotch.com:443                              Connection refused Unknown Unknown
+```
+
 It is sometimes useful to view the organization that issued a certificate. When ssl-cert-check is executed with the "-i" (print issuer) option, the issuer is printed along with the certificate expiration date:
 
+```
 $ ssl-cert-check -i -f ssldomains
 Host                                Issuer            Status   Expires     Days Left
 ----------------------------------- ----------------- -------- ----------- ---------
@@ -82,12 +96,16 @@ mail.prefetch.net:993               Equifax Secure In Valid    Jun 20 2006 246
 gmail.google.com:443                Thawte Consulting Valid    Jun 7 2006  233
 www.sun.com:443                     Sun Microsystems  Valid    May 11 2009 1302
 www.spotch.com:443                  Unknown           Connection refused Unknown Unknown
+```
 
 **Getting e-mail Notifications When Certificates Expire**
 
 ssl-cert-check can provide e-mail notifications when a certificate is getting close to expiring. The expiration interval can be controlled with ssl-cert-check's "-x" (expiration interval) option, and the e-mail address to send notifications can be passed as an argument to the "-e" (e-mail address to send alerts) option. The following example uses both options to send an e-mail notification if one of more of the hosts listed in the file ssldomains contains a certificate that will expire within the next 60-days:
 
+```
 $ ssl-cert-check -a -f ssldomains -q -x 60 -e admin@prefetch.net
+```
+
 To get the most benefit from ssl-cert-check, ssl-cert-check should be run daily or weekly from a scheduling facility (e.g., cron).
 
 **Conclusion**
